@@ -88,7 +88,7 @@ const videoStyle = `object-position: center ${videoOffsetY}`;
 	)}
 </div>
 
-<script define:vars={{ disableOnMobile }}>
+<script>
 	function isMobileDevice() {
 		if (typeof window === 'undefined') return false;
 		
@@ -101,12 +101,12 @@ const videoStyle = `object-position: center ${videoOffsetY}`;
 	}
 
 	function initBannerVideo() {
-		const containers = document.querySelectorAll('.banner-video-container');
+		const containers = document.querySelectorAll<HTMLElement>('.banner-video-container');
 		
 		containers.forEach(container => {
 			const shouldDisableVideo = container.dataset.disableVideoOnMobile === 'true' && isMobileDevice();
-			const video = container.querySelector('.banner-video');
-			const fallback = container.querySelector('.banner-fallback');
+			const video = container.querySelector<HTMLVideoElement>('.banner-video');
+			const fallback = container.querySelector<HTMLElement>('.banner-fallback');
 			
 			if (!video) return;
 			

@@ -85,7 +85,7 @@ function collectMermaidNodes(): HTMLElement[] {
     document
         .querySelectorAll<HTMLElement>("pre[data-language='mermaid']")
         .forEach((pre) => {
-            const wrapper = pre.closest(".expressive-code") ?? pre;
+            const wrapper = pre.closest<HTMLElement>(".expressive-code") ?? pre;
             if (wrapper.hasAttribute("data-mermaid-processed")) return;
             const source = getCodeSource(pre);
             if (!source) return;
