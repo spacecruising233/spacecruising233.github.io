@@ -154,6 +154,21 @@ export default defineConfig({
 		],
 	},
 	vite: {
+		// Swup 的这些子模块是运行时才动态 import 的，Vite 首次打开页面时才会发现并重新预构建，
+		// 触发一次 "optimized dependencies changed. reloading"。提前 include 掉，
+		// 避免 dev 首屏请求到旧 chunk 后一直停在加载态。
+		optimizeDeps: {
+			include: [
+				"@swup/astro/serialise",
+				"@swup/astro/idle",
+				"@swup/astro/client/Swup",
+				"@swup/astro/client/SwupA11yPlugin",
+				"@swup/astro/client/SwupPreloadPlugin",
+				"@swup/astro/client/SwupScrollPlugin",
+				"@swup/astro/client/SwupHeadPlugin",
+				"@swup/astro/client/SwupScriptsPlugin",
+			],
+		},
 		build: {
 			rollupOptions: {
 				onwarn(warning, warn) {
