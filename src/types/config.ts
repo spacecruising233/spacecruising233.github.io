@@ -33,6 +33,8 @@ export type SiteConfig = {
 		position?: "top" | "center" | "bottom";
 		video?: {
 			src: string;
+			// 完整的 RFC 6381 codecs 串，如 `av01.0.05M.08`。必须和视频真实编码一致。
+			codec?: string;
 			autoplay?: boolean;
 			loop?: boolean;
 			muted?: boolean;

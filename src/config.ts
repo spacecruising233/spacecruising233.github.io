@@ -20,7 +20,12 @@ export const siteConfig: SiteConfig = {
 		src: "assets/images/banner.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
 		position: "center", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
 		video: {
+			// 单个 AV1 文件（crf 50 / 30fps / 无音轨 / 1280x720，3.35 MB）。
+			// codec 必须和视频真实编码一致：BannerVideo 用它拼出
+			// `video/mp4; codecs="av01.0.05M.08"`，不支持的浏览器连请求都不会发，
+			// 直接回落到上面 banner.src 那张静态图。
 			src: "/videos/banner.mp4",
+			codec: "av01.0.05M.08",
 			autoplay: true,
 			loop: true,
 			muted: true,
