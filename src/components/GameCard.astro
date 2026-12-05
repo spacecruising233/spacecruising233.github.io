@@ -1,0 +1,232 @@
+---
+import { Icon } from "astro-icon/components";
+
+import { gameColor, pieceStyle } from "../games/palette";
+
+interface Props {
+	title: string;
+	eyebrow: string;
+	description: string;
+	url: string;
+	label: string;
+	tags: string[];
+	preview: "meow" | "ball";
+	class?: string;
+}
+const { title, eyebrow, description, url, label, tags, preview } = Astro.props;
+const className = Astro.props.class;
+
+const meowDeck = [3, 0, 2];
+const meowStacks = [
+	[0, 2],
+	[3, 1, 0],
+	[2, 1],
+];
+
+const ballTubes = [[0, 3, 1], [1, 2, 0], [2, 0, 3], [3], []];
+---
+
+<a href={url} aria-label={label}
+   class:list={["group card-base relative flex flex-col overflow-hidden rounded-[var(--radius-large)] transition",
+                "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995]", className]}>
+    <div class="preview relative h-40 md:h-44 overflow-hidden">
+        {preview === "meow" ? (
+            <div class="meow-scene" aria-hidden="true">
+                <div class="meow-deck">
+                    {meowDeck.map((card) => (
+                        <div class="mini-card deck-card game-piece" style={pieceStyle(card)}>
+                            {gameColor(card).glyph}
+                        </div>
+                    ))}
+                </div>
+                <div class="meow-stacks">
+                    {meowStacks.map((stack) => (
+                        <div class="mini-stack">
+                            {[...stack].reverse().map((card) => (
+                                <div class="mini-card game-piece" style={pieceStyle(card)}>
+                                    {gameColor(card).glyph}
+                                </div>
+                            ))}
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ) : (
+            <div class="ball-scene" aria-hidden="true">
+                {ballTubes.map((tube) => (
+                    <div class:list={["mini-tube", { "mini-tube-empty": tube.length === 0 }]}>
+                        {[...tube].reverse().map((ball) => (
+                            <div class="mini-ball game-piece" style={pieceStyle(ball)}>
+                                {gameColor(ball).glyph}
+                            </div>
+                        ))}
+                    </div>
+                ))}
+            </div>
+        )}
+        <span class="preview-badge">{eyebrow.split("·")[0].trim()}</span>
+    </div>
+
+    <div class="flex flex-1 flex-col p-5 md:p-6">
+        <div class="text-xs font-bold tracking-wide text-[var(--primary)]">{eyebrow}</div>
+        <h2 class="mt-1 text-2xl font-bold text-90 transition group-hover:text-[var(--primary)]">{title}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-75">{description}</p>
+
+        <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+            <div class="flex flex-wrap gap-1.5">
+                {tags.map((tag) => (
+                    <span class="rounded-md bg-[var(--btn-regular-bg)] px-2 py-0.5 text-[0.7rem] font-bold text-[var(--btn-content)] transition">
+                        {tag}
+                    </span>
+                ))}
+            </div>
+            <span class="enter-arrow" aria-hidden="true">
+                <Icon name="material-symbols:chevron-right-rounded" class="text-[1.75rem]" />
+            </span>
+        </div>
+    </div>
+</a>
+
+<style>
+    .preview {
+        background:
+            radial-gradient(circle at 22% 20%, oklch(0.90 0.06 var(--hue) / 0.55), transparent 58%),
+            linear-gradient(135deg, oklch(0.96 0.02 var(--hue)), oklch(0.92 0.04 var(--hue)));
+    }
+    :global(.dark) .preview {
+        background:
+            radial-gradient(circle at 22% 20%, oklch(0.40 0.07 var(--hue) / 0.55), transparent 58%),
+            linear-gradient(135deg, oklch(0.26 0.03 var(--hue)), oklch(0.21 0.02 var(--hue)));
+    }
+    .preview-badge {
+        position: absolute;
+        top: 0.9rem;
+        left: 1.1rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 9999px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--btn-content);
+        background: var(--card-bg);
+        box-shadow: 0 1px 3px oklch(0 0 0 / 0.08);
+    }
+
+    .meow-scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.85rem;
+        padding: 1.4rem 1.5rem 1rem;
+        transition: transform 0.35s ease;
+    }
+    .meow-deck {
+        display: flex;
+        align-items: flex-end;
+    }
+    .meow-deck .deck-card {
+        margin-left: -0.65rem;
+        transform: rotate(-5deg);
+    }
+    .meow-deck .deck-card:first-child {
+        margin-left: 0;
+        transform: rotate(-10deg);
+    }
+    .meow-deck .deck-card:last-child {
+        transform: rotate(0deg);
+    }
+    .meow-stacks {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.65rem;
+    }
+    .mini-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.12rem;
+    }
+    .mini-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.1rem;
+        height: 1.25rem;
+        border-radius: 0.3rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+    .deck-card {
+        width: 1.55rem;
+        height: 2.2rem;
+        border-radius: 0.35rem;
+        font-size: 0.8rem;
+    }
+    .group:hover .meow-scene {
+        transform: translateY(-3px);
+    }
+
+    .ball-scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 2.4rem 1.5rem 1.2rem;
+        transition: transform 0.35s ease;
+    }
+    .mini-tube {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 0.12rem;
+        width: 1.9rem;
+        height: 5.8rem;
+        padding: 0.22rem;
+        border: 1px solid var(--line-color);
+        border-radius: 0.3rem 0.3rem 0.85rem 0.85rem;
+        background: oklch(0.55 0.02 var(--hue) / 0.06);
+    }
+    :global(.dark) .mini-tube {
+        background: oklch(1 0 0 / 0.04);
+    }
+    .mini-tube-empty {
+        border-style: dashed;
+    }
+    .mini-ball {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.3rem;
+        height: 1.3rem;
+        border-radius: 9999px;
+        font-size: 0.55rem;
+        font-weight: 700;
+        line-height: 1;
+        margin: 0 auto;
+    }
+    .group:hover .ball-scene {
+        transform: translateY(-3px);
+    }
+
+    .enter-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.6rem;
+        color: var(--primary);
+        background: var(--enter-btn-bg);
+        transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .group:hover .enter-arrow {
+        background: var(--enter-btn-bg-hover);
+        transform: translateX(2px);
+    }
+</style>

@@ -1,0 +1,32 @@
+---
+import BallGame from "@components/games/BallGame.svelte";
+
+import GameHeader from "@components/games/GameHeader.astro";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<MainGridLayout title="移球游戏" description="NOIP 2020 移球游戏的互动小游戏：每次移动一根柱子最上面的球，把每种颜色的球都归到同一根柱子上。">
+    <div class="onload-animation" style="animation-delay: calc(var(--content-delay) + 0ms)">
+        <GameHeader
+                title="移球游戏"
+                eyebrow="NOIP 2020 · 分球"
+                description="n 种颜色、每种 m 个球，初始散落在 n 根柱子上，另外还有一根备用空柱。每次只能把一根柱子最上面的球搬到另一根柱子上，且目标柱子不能超过 m 个球。把每种颜色的球都集中到同一根柱子上就完成了。"
+                icon="material-symbols:toys"
+        />
+    </div>
+
+    <div class="onload-animation" style="animation-delay: calc(var(--content-delay) + 70ms)">
+        <BallGame client:only="svelte">
+            <div slot="fallback" class="card-base flex min-h-[18rem] items-center justify-center gap-2 text-sm text-50">
+                <Icon name="material-symbols:progress-activity" class="animate-spin text-[1.2rem]" />
+                正在准备棋盘…
+            </div>
+        </BallGame>
+    </div>
+
+    <p class="mt-3 px-4 md:px-0 text-xs text-50 onload-animation" style="animation-delay: calc(var(--content-delay) + 130ms)">
+        原题：<a href="https://www.luogu.com.cn/problem/P7115" target="_blank" rel="noreferrer" class="link-underline">洛谷 P7115 移球游戏</a>
+        （NOIP 2020）。每一局都是随机发牌，多数会刻意摆成“每根柱子上的颜色互不相同”的边界局面，再用官方题解的构造算法现场求解，因此一定可以还原。
+    </p>
+</MainGridLayout>

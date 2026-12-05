@@ -1,0 +1,73 @@
+---
+import GameCard from "@components/GameCard.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
+import { Icon } from "astro-icon/components";
+---
+
+<MainGridLayout title={i18n(I18nKey.games)} description="把 NOIP 的喵了个喵和移球游戏做成了可以直接上手玩的小游戏。">
+    <div class="card-base relative mb-4 overflow-hidden px-6 py-6 md:px-9 md:py-7 onload-animation"
+         style="animation-delay: calc(var(--content-delay) + 0ms)">
+        <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[var(--primary)] opacity-[0.08] blur-2xl"></div>
+        <div class="relative flex items-start gap-4 md:gap-5">
+            <div class="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[var(--btn-regular-bg)] sm:flex">
+                <Icon name="material-symbols:sports-esports-outline-rounded" class="text-[2.25rem] text-[var(--primary)]" />
+            </div>
+            <div class="min-w-0">
+                <div class="text-[0.7rem] font-bold tracking-[0.14em] text-[var(--primary)]">PLAYGROUND</div>
+                <h1 class="mt-1 text-3xl font-bold text-90">{i18n(I18nKey.games)}</h1>
+                <p class="mt-2 max-w-2xl text-sm leading-relaxed text-75">
+                    两道 NOIP 题的小游戏版：亲手把牌消完，把球分好。规则都做成了可交互的棋盘，点开就能玩，不需要登录。
+                </p>
+                <div class="mt-3 flex flex-wrap gap-1.5 text-[0.7rem] font-bold text-[var(--btn-content)]">
+                    <span class="rounded-md bg-[var(--btn-regular-bg)] px-2 py-1">纯前端</span>
+                    <span class="rounded-md bg-[var(--btn-regular-bg)] px-2 py-1">保证有解</span>
+                    <span class="rounded-md bg-[var(--btn-regular-bg)] px-2 py-1">支持撤销 / 重开</span>
+                    <span class="rounded-md bg-[var(--btn-regular-bg)] px-2 py-1">可自动演示</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="onload-animation h-full" style="animation-delay: calc(var(--content-delay) + 70ms)">
+            <GameCard
+                    title="喵了个喵"
+                    eyebrow="NOIP 2022 · 栈与消除"
+                    description="把牌堆顶的牌放进 n 个栈里，顶部同图案会自动消掉；也可以消去两个栈底相同的牌。把所有牌清空就赢了。"
+                    url={url("/games/meow/")}
+                    label="开始玩喵了个喵"
+                    tags={["栈", "消除", "构造"]}
+                    preview="meow"
+                    class="h-full"
+            />
+        </div>
+        <div class="onload-animation h-full" style="animation-delay: calc(var(--content-delay) + 120ms)">
+            <GameCard
+                    title="移球游戏"
+                    eyebrow="NOIP 2020 · 分球"
+                    description="n 种颜色、每色 m 个球，摆在 n 根柱子上，另有一根备用空柱。每次只能搬最上面的球，把所有同色球归到一根柱子。"
+                    url={url("/games/ball/")}
+                    label="开始玩移球游戏"
+                    tags={["排序", "柱", "搜索"]}
+                    preview="ball"
+                    class="h-full"
+            />
+        </div>
+    </div>
+
+    <div class="card-base px-6 py-5 text-sm leading-relaxed text-75 onload-animation"
+         style="animation-delay: calc(var(--content-delay) + 180ms)">
+        <p>
+            每一关都由浏览器随机生成，再用官方题解的构造算法现场求出一组解，所以不会出现死局。卡住了可以撤销、重开，或者点「演示」看它自己走一遍。
+        </p>
+        <p class="mt-2 text-xs text-50">
+            题目原地址：
+            <a href="https://www.luogu.com.cn/problem/P8866" target="_blank" rel="noreferrer" class="link-underline">洛谷 P8866 喵了个喵</a>
+            ·
+            <a href="https://www.luogu.com.cn/problem/P7115" target="_blank" rel="noreferrer" class="link-underline">洛谷 P7115 移球游戏</a>
+        </p>
+    </div>
+</MainGridLayout>

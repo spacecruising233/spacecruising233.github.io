@@ -1,0 +1,31 @@
+---
+import { url } from "@utils/url-utils";
+import { Icon } from "astro-icon/components";
+
+interface Props {
+	title: string;
+	eyebrow: string;
+	description: string;
+	icon: string;
+}
+const { title, eyebrow, description, icon } = Astro.props;
+---
+
+<div class="card-base relative mb-4 overflow-hidden px-5 py-5 md:px-7 md:py-6">
+    <div class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[var(--primary)] opacity-[0.07] blur-2xl"></div>
+    <a href={url("/games/")} aria-label="返回游戏列表"
+       class="link relative mb-3 inline-flex items-center gap-1 text-xs font-bold text-50">
+        <Icon name="material-symbols:arrow-back-rounded" class="text-[0.95rem]" />
+        全部游戏
+    </a>
+    <div class="relative flex items-start gap-4">
+        <div class="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[var(--btn-regular-bg)] sm:flex">
+            <Icon name={icon} class="text-[2rem] text-[var(--primary)]" />
+        </div>
+        <div class="min-w-0">
+            <div class="text-[0.7rem] font-bold tracking-[0.12em] text-[var(--primary)]">{eyebrow}</div>
+            <h1 class="mt-1 text-2xl font-bold text-90 md:text-3xl">{title}</h1>
+            <p class="mt-2 text-sm leading-relaxed text-75">{description}</p>
+        </div>
+    </div>
+</div>

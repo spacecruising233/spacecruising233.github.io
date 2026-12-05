@@ -1,0 +1,31 @@
+---
+import GameHeader from "@components/games/GameHeader.astro";
+import MeowGame from "@components/games/MeowGame.svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<MainGridLayout title="喵了个喵" description="NOIP 2022 喵了个喵的互动小游戏：把牌堆顶的牌放进栈里，凑成同图案消除，也可以消去两个栈底相同的牌。">
+    <div class="onload-animation" style="animation-delay: calc(var(--content-delay) + 0ms)">
+        <GameHeader
+                title="喵了个喵"
+                eyebrow="NOIP 2022 · 栈与消除"
+                description="牌堆从上往下依次发牌。把牌放进任意一个栈的顶部，如果这个栈最上面的两张图案相同，它们会自动消掉；也可以选择两个栈底图案相同的栈，一次消掉两张。把所有牌清空就通关。"
+                icon="material-symbols:pets"
+        />
+    </div>
+
+    <div class="onload-animation" style="animation-delay: calc(var(--content-delay) + 70ms)">
+        <MeowGame client:only="svelte">
+            <div slot="fallback" class="card-base flex min-h-[18rem] items-center justify-center gap-2 text-sm text-50">
+                <Icon name="material-symbols:progress-activity" class="animate-spin text-[1.2rem]" />
+                正在准备棋盘…
+            </div>
+        </MeowGame>
+    </div>
+
+    <p class="mt-3 px-4 md:px-0 text-xs text-50 onload-animation" style="animation-delay: calc(var(--content-delay) + 130ms)">
+        原题：<a href="https://www.luogu.com.cn/problem/P8866" target="_blank" rel="noreferrer" class="link-underline">洛谷 P8866 喵了个喵</a>
+        （NOIP 2022）。每一关都是随机发牌，颜色数贴着 k = 2n-1 的边界（偶尔取 2n-2），再用官方题解的分类构造现场求解，所以一定有解。
+    </p>
+</MainGridLayout>

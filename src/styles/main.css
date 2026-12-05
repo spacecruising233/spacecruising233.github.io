@@ -110,6 +110,26 @@
     .btn-regular-dark.success {
         @apply bg-[oklch(0.75_0.14_var(--hue))] dark:bg-[oklch(0.75_0.14_var(--hue))]
     }
+
+    /* 小游戏里的彩色卡牌 / 球：色相由内联的 --piece-hue 提供，明暗两套各给一组亮度 */
+    .game-piece {
+        background: oklch(0.56 0.15 var(--piece-hue, 250));
+        color: white;
+        border: 1px solid oklch(0.48 0.14 var(--piece-hue, 250));
+        box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.28), 0 1px 2px oklch(0 0 0 / 0.12);
+    }
+    .dark .game-piece {
+        background: oklch(0.72 0.13 var(--piece-hue, 250));
+        color: oklch(0.22 0.03 var(--piece-hue, 250));
+        border-color: oklch(0.80 0.10 var(--piece-hue, 250));
+        box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), 0 1px 2px oklch(0 0 0 / 0.25);
+    }
+    .piece-glyph {
+        color: oklch(0.55 0.14 var(--piece-hue, 250));
+    }
+    .dark .piece-glyph {
+        color: oklch(0.78 0.12 var(--piece-hue, 250));
+    }
 }
 
 .custom-md img, #post-cover img {
