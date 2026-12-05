@@ -29,3 +29,6 @@ yarn.lock
 # ide
 .idea
 *.iml
+
+# scratch / 本地验证脚本
+temp_res/
