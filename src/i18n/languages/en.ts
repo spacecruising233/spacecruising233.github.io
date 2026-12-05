@@ -5,6 +5,7 @@ export const en: Translation = {
 	[Key.home]: "Home",
 	[Key.about]: "About",
 	[Key.archive]: "Archive",
+	[Key.games]: "Games",
 	[Key.search]: "Search",
 
 	[Key.tags]: "Tags",
