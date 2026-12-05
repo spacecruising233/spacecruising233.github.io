@@ -47,7 +47,11 @@ pnpm 固定在 `12.14.0`（`packageManager` 字段）；`.npmrc` 里关掉了
 `manage-package-manager-versions`，避免版本不一致或 store 只读时自动切换/下载。
 `pnpm-lock.yaml` 里由 pnpm 12 写入的 `packageManagerDependencies` 是正常格式，不要手删；
 改 pnpm 版本会连带影响 `packageManager` 与锁文件，先确认是有意为之。
-仓库里现在没有 `pnpm-workspace.yaml`，也不需要。
+仓库里有一个 `pnpm-workspace.yaml`，**只用来放依赖构建脚本的白名单**（`allowBuilds`），
+不要往里加 `packages` / catalog。pnpm 12 默认 `strictDepBuilds: true`，依赖里出现没审核过的
+install/postinstall 脚本时，安装会直接以 `ERR_PNPM_IGNORED_BUILDS` 失败（CI 挂的就是这一步）。
+新增带安装脚本的依赖时 pnpm 会自动补一条占位项，确认后改成 `true`（允许跑）或 `false`
+（明确不跑），不要留着不管。
 
 | 命令 | 作用 |
 | --- | --- |
@@ -302,3 +306,6 @@ CI（`.github/workflows/`）跑三件事：
 8. `pnpm dev` 首屏如果一直停在「正在准备棋盘」，多半是浏览器缓存了旧的 Vite deps hash：
    停掉 dev，删 `node_modules/.vite`，重启后强刷一次。Swup 的运行时依赖已经在
    `astro.config.mjs` 的 `optimizeDeps.include` 里预构建，正常不会再触发中途 reload。
+9. CI 的 `pnpm install` 报 `ERR_PNPM_IGNORED_BUILDS` 时，看报错里列出的包，去
+   `pnpm-workspace.yaml` 的 `allowBuilds` 里给它们写 `true` / `false`；本地可以用
+   `pnpm approve-builds` 确认「没有待审核的包」。
