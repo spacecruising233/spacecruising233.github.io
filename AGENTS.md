@@ -23,9 +23,11 @@ src/
 │  ├─ control/    # 可复用"控件"：ButtonLink、ButtonTag、Pagination、BackToTop
 │  ├─ widget/     # 侧边栏/浮层等成块 UI：Profile、Categories、Tags、TOC、DisplaySettings…
 │  ├─ misc/       # 具象实现：BannerVideo、ImageWrapper、Markdown、License
-│  └─ *.astro/.svelte  # 顶部级组件：Navbar、Footer、PostCard、PostPage、Search…
+│  ├─ games/      # 小游戏 UI：MeowGame、BallGame、GameHeader
+│  └─ *.astro/.svelte  # 顶部级组件：Navbar、Footer、PostCard、GameCard、PostPage、Search…
 ├─ layouts/       # Layout（<head>、全局变量）、MainGridLayout（栅格）
-├─ pages/         # 路由；动态路由为 [...page].astro、posts/[...slug].astro
+├─ pages/         # 路由；动态路由为 [...page].astro、posts/[...slug].astro；小游戏在 pages/games/
+├─ games/         # 小游戏逻辑与题库生成：meow、ball、palette
 ├─ plugins/       # remark / rehype / expressive-code 插件（构建期）
 ├─ styles/        # main.css（组件层 class）、variables.styl（设计变量）、其它
 ├─ utils/         # url-utils、content-utils、setting-utils、date-utils
@@ -41,8 +43,10 @@ src/
 ## 2. 命令（只允许 pnpm）
 
 `package.json` 有 `preinstall: npx only-allow pnpm`，**不要用 npm / yarn / bun 安装依赖**。
-pnpm 固定在 `9.14.4`（`packageManager` 字段），不要随手升级：pnpm 12 跑起来会改写
-`packageManager` 并在 `pnpm-lock.yaml` 里塞进一段 `packageManagerDependencies`，锁文件就废了。
+pnpm 固定在 `12.14.0`（`packageManager` 字段）；`.npmrc` 里关掉了
+`manage-package-manager-versions`，避免版本不一致或 store 只读时自动切换/下载。
+`pnpm-lock.yaml` 里由 pnpm 12 写入的 `packageManagerDependencies` 是正常格式，不要手删；
+改 pnpm 版本会连带影响 `packageManager` 与锁文件，先确认是有意为之。
 仓库里现在没有 `pnpm-workspace.yaml`，也不需要。
 
 | 命令 | 作用 |
@@ -60,7 +64,7 @@ CI（`.github/workflows/`）跑三件事：
 `biome ci ./src --reporter=github`、`pnpm astro check`、`pnpm astro build`（Node 22/23）。
 
 > 交付前自检顺序：`pnpm lint` → `pnpm check` → 涉及渲染/交互时 `pnpm build && pnpm preview`。
-> 当前仓库状态：`biome ci ./src` 65 个文件全通过，`astro check` 0 errors —— 不要把基线弄脏。
+> 当前仓库状态：`biome ci ./src` 75 个文件全通过，`astro check` 0 errors —— 不要把基线弄脏。
 
 ---
 
@@ -142,6 +146,10 @@ CI（`.github/workflows/`）跑三件事：
 5. 布局间距用 Tailwind 步进（`p-3`、`gap-4`、`mb-3.5`）；**图标尺寸用绝对像素**
    （`text-[1.25rem]`、`text-[1.75rem]`），这是本仓库固定写法。
 6. 每个交互都要有 `transition`（Tailwind 的 `transition` 类），这是主题的统一语言。
+7. **小游戏棋盘的固定调色板是例外**：`src/games/palette.ts` 的 `GAME_COLORS` +
+   `main.css` 里的 `.game-piece` / `.piece-glyph`。游戏需要一组一眼能分辨的固定色相
+   （目前 9 种，第 9 种靛色靠图案区分），不跟 `--hue` 走；新增游戏颜色继续用这套，
+   不要临时写别的色值。
 
 ---
 
@@ -223,6 +231,8 @@ CI（`.github/workflows/`）跑三件事：
 `.meta-icon`（元信息小图标底）、`.with-divider`（`/` 分隔）、`.text-90 / .text-75 / .text-50 /
 .text-30 / .text-25`（文字层级，等价 `text-black/xx dark:text-white/xx`）、`.hide-scrollbar`、
 `.onload-animation`（入场动画，配合 `style="animation-delay: …"`）、`.transition-swup-fade`。
+小游戏另有 `.game-piece`（彩色卡牌/球）和 `.piece-glyph`（同色相的文字图案），
+色相由内联的 `--piece-hue` 提供，来源见 `src/games/palette.ts`。
 
 ---
 
@@ -272,7 +282,8 @@ CI（`.github/workflows/`）跑三件事：
   （`feat: add Mermaid diagram support`、`fix: resolve astro check type error`），需要时正文用中文。
 - 提交粒度：一个提交只做一件事；文章内容与技术改动分开（`feat: post <name>` 单独一条）。
 - 不要提交：`dist/`、`.astro/`、`temp_res/`（已 gitignore，属本地验证脚本）、`node_modules/`。
-- 不要改：`pnpm-lock.yaml`（除非确实改了依赖）、`LICENSE` / `LICENSE_fuwari`、`public/videos/*` 的编码参数。
+- 不要手改：`pnpm-lock.yaml`（pnpm 12 会在 pnpm 版本变化时自动补 `packageManagerDependencies`，
+  这是正常的，不要手删）、`LICENSE` / `LICENSE_fuwari`、`public/videos/*` 的编码参数。
 - 大改前先 `git status`：本仓库常有未提交的横幅/视频改动在进行中。
 
 ---
@@ -288,3 +299,6 @@ CI（`.github/workflows/`）跑三件事：
 6. `astro check` 对 `.astro` 的类型要求 strict（`astro/tsconfigs/strict` + `strictNullChecks`），
    `page.url.prev` 这类可空值要显式判空。
 7. 新增图标集 / Expressive Code 插件时，`astro.config.mjs` 与 `package.json` 要一起改，否则 CI build 失败。
+8. `pnpm dev` 首屏如果一直停在「正在准备棋盘」，多半是浏览器缓存了旧的 Vite deps hash：
+   停掉 dev，删 `node_modules/.vite`，重启后强刷一次。Swup 的运行时依赖已经在
+   `astro.config.mjs` 的 `optimizeDeps.include` 里预构建，正常不会再触发中途 reload。
