@@ -1,0 +1,9 @@
+# pnpm 12 默认 strictDepBuilds=true：依赖里存在没审核过的 install/postinstall 脚本时，
+# 安装会直接以 ERR_PNPM_IGNORED_BUILDS 失败（CI 的 pnpm install 就是挂在这一步）。
+# 这里显式给这几个包下结论：true 表示允许跑它的安装脚本，false 表示明确不跑。
+# 以后新增带安装脚本的依赖时，pnpm 会自动往这里补一条占位项，确认后改成 true / false。
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: true
+  swup: true
